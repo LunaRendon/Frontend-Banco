@@ -30,6 +30,7 @@ export class ClienteListComponent implements OnInit {
     clientes: Cliente[] = [];
     selectedClientes: Cliente[] = [];
     cliente: Cliente = {
+        id_cliente: '',
         codigo: '',
         nombre: '',
         id: '',
@@ -53,7 +54,7 @@ export class ClienteListComponent implements OnInit {
         private messageService: MessageService,
         private confirmationService: ConfirmationService,
         private bancoService: BancoService
-    ) {}
+    ) { }
 
     ngOnInit() {
         this.loadClientes();
@@ -108,6 +109,7 @@ export class ClienteListComponent implements OnInit {
 
     openNew() {
         this.cliente = {
+            id_cliente: '',
             codigo: '',
             nombre: '',
             id: '',
@@ -134,9 +136,9 @@ export class ClienteListComponent implements OnInit {
             header: 'Confirmar',
             icon: 'pi pi-exclamation-triangle',
             accept: () => {
-                this.clienteService.deleteCliente(this.id_banco, cliente.codigo).subscribe({
+                this.clienteService.deleteCliente(this.id_banco, cliente.id_cliente).subscribe({
                     next: () => {
-                        this.clientes = this.clientes.filter((c) => c.codigo !== cliente.codigo);
+                        this.clientes = this.clientes.filter((c) => c.id_cliente !== cliente.id_cliente);
                         this.messageService.add({ severity: 'success', summary: 'Eliminado', detail: 'Cliente eliminado correctamente' });
                     }
                 });
@@ -167,7 +169,7 @@ export class ClienteListComponent implements OnInit {
         this.submitted = true;
         if (!this.cliente.nombre?.trim()) return;
 
-        if (this.cliente.codigo) {
+        if (this.cliente.id_cliente) {
             const updateReq: UpdateClienteRequest = {
                 nombre: this.cliente.nombre,
                 num_documento: this.cliente.num_documento,
@@ -177,7 +179,7 @@ export class ClienteListComponent implements OnInit {
                 correo: this.cliente.correo,
                 id_banco: this.id_banco
             };
-            this.clienteService.updateCliente(this.id_banco, this.cliente.codigo, updateReq).subscribe({
+            this.clienteService.updateCliente(this.id_banco, this.cliente.id_cliente, updateReq).subscribe({
                 next: () => {
                     this.messageService.add({ severity: 'success', summary: 'Actualizado', detail: 'Cliente actualizado correctamente' });
                     this.loadClientes();

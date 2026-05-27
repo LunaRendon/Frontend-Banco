@@ -3,6 +3,7 @@
  */
 export interface Cliente {
     codigo: string;
+    id_cliente: string;
     id: string; // Alias
     nombre: string;
     num_documento: string;
